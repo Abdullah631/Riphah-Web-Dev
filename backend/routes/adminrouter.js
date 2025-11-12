@@ -1,0 +1,10 @@
+const express = require("express");
+const Router = express.Router();
+const authmiddleware = require("../middleware/authmiddleware");
+const admincontroller = require("../controllers/admincontroller");
+Router.post("/", authmiddleware, admincontroller.addproduct);
+Router.get("/", admincontroller.getall);
+Router.get("/dash", authmiddleware, admincontroller.getdash);
+Router.put("/", authmiddleware, admincontroller.updateproduct);
+Router.delete("/", authmiddleware, admincontroller.deleteproduct);
+module.exports = Router;
